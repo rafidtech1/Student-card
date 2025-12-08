@@ -3,141 +3,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>College ID Card Generator</title>
+    <title>Pro ID Card Generator</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- html2canvas Library (ছবি হিসেবে ডাউনলোড করার জন্য) -->
+    
+    <!-- Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 
-<div class="container">
-    
-    <!-- ইনপুট ফর্ম -->
-    <div class="form-panel">
-        <h2>Student Details Form</h2>
+    <div id="toast" class="toast hidden"><i class="fa-solid fa-circle-check"></i> Processing Download...</div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1><i class="fa-solid fa-id-card"></i> ID Generator <span class="badge">ULTRA</span></h1>
+            <button id="themeToggle" class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
         
-        <div class="form-group">
-            <label>Student Name</label>
-            <input type="text" id="inName" placeholder="Enter Name" oninput="updateCard()">
-        </div>
-
-        <div class="form-group">
-            <label>ID No</label>
-            <input type="text" id="inID" placeholder="123456" oninput="updateCard()">
-        </div>
-
-        <div class="form-group">
-            <label>Session</label>
-            <input type="text" id="inSession" placeholder="2024-2025" oninput="updateCard()">
-        </div>
-
-        <div class="form-group">
-            <label>Study Level</label>
-            <select id="inLevel" onchange="updateCard()">
-                <option value="HSC">HSC</option>
-                <option value="Honours">Honours</option>
-                <option value="Masters">Masters</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>Batch</label>
-            <input type="text" id="inBatch" placeholder="29" oninput="updateCard()">
-        </div>
-
-        <div class="form-group">
-            <label>Group</label>
-            <input type="text" id="inGroup" placeholder="Science" oninput="updateCard()">
-        </div>
-
-        <div class="form-group">
-            <label>Upload Photo</label>
-            <input type="file" id="inPhoto" accept="image/*" onchange="loadPhoto(event)">
-        </div>
-
-        <!-- ডাউনলোড বাটন -->
-        <button onclick="downloadCardImage()" class="print-btn">Download Card as Image</button>
-    </div>
-
-    <!-- কার্ড প্রিভিউ সেকশন -->
-    <div class="preview-panel">
-        <!-- কার্ডের ID 'cardCapture' দেওয়া হলো যা আমরা ছবিতে কনভার্ট করব -->
-        <div class="id-card" id="cardCapture">
+        <!-- Input Form -->
+        <div class="form-panel fade-in-up">
+            <div class="panel-header">
+                <h3>Student Details</h3>
+                <button onclick="resetForm()" id="resetBtn" class="btn-reset">
+                    <i class="fa-solid fa-rotate-right"></i> Reset
+                </button>
+            </div>
             
-            <!-- একদম উপরের কালো লাইন -->
-            <div class="black-stripe"></div>
+            <div class="form-grid">
+                <!-- Name -->
+                <div class="form-group full-width">
+                    <label><i class="fa-solid fa-user"></i> Student Name</label>
+                    <input type="text" id="inName" class="input-field nav-input" placeholder="Enter Full Name" oninput="validateName(this, 'errName')">
+                    <span id="errName" class="error-msg">Text only!</span>
+                </div>
 
-            <!-- উপরের লাল-সবুজ বর্ডার -->
-            <div class="top-stripe">
-                <div class="stripe-green"></div>
-                <div class="stripe-red"></div>
-            </div>
+                <!-- ID -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-fingerprint"></i> ID No</label>
+                    <input type="text" id="inID" class="input-field nav-input" placeholder="123456" maxlength="10" oninput="validateNumber(this, 'errID')">
+                    <span id="errID" class="error-msg">Numbers only!</span>
+                </div>
 
-            <!-- হেডার সেকশন -->
-            <div class="card-header">
-                <!-- লোগো -->
-                <img src="https://scontent.fdac165-1.fna.fbcdn.net/v/t39.30808-6/512611029_1340984224699269_8287079065409781095_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeG15u0grMmNb_SPcI1xpc8GvBL23JiKHiS8EvbcmIoeJH8qFGXx88n7rwNOVOkqqm03Yyp7R-kgkKpGjUTR-mJ7&_nc_ohc=OLDnOKoiwHsQ7kNvwGkdy8y&_nc_oc=Adm0Bgn0g5wzhCbYAJ6hkl2L0vk3pjIZvRo73v1d12Yqnf2bTdBbxW9O3NKGFCKMOPg&_nc_zt=23&_nc_ht=scontent.fdac165-1.fna&_nc_gid=2ErvDEs_mmvVsZU5aLmtpw&oh=00_AfmIaTG7Sj8kQP9ym6AuaKx8vrFhR013htyMg9ylunFStg&oe=693480F2" class="college-logo" crossorigin="anonymous" alt="College Logo">
-                
-                <div class="college-text">
-                    <p class="bengali-slogan">জীবনদক্ষতাপূর্ণ শিক্ষায় শাশ্বত মানবিকতা</p>
-                    <h2 class="college-name">Padma Government College,<br>Rajshahi</h2>
+                <!-- Session -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> Session</label>
+                    <input type="text" id="inSession" class="input-field nav-input" placeholder="2024-2025" maxlength="10">
+                </div>
+
+                <!-- Level -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-graduation-cap"></i> Study Level</label>
+                    <select id="inLevel" class="input-field nav-input" onchange="updateCard()">
+                        <option value="HSC">HSC</option>
+                        <option value="Honours">Honours</option>
+                        <option value="Masters">Masters</option>
+                    </select>
+                </div>
+
+                <!-- Batch -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-users-rectangle"></i> Batch</label>
+                    <input type="text" id="inBatch" class="input-field nav-input" placeholder="29" maxlength="5" oninput="validateNumber(this, 'errBatch')">
+                    <span id="errBatch" class="error-msg">Numbers only!</span>
+                </div>
+
+                <!-- Group -->
+                <div class="form-group full-width">
+                    <label><i class="fa-solid fa-layer-group"></i> Group</label>
+                    <select id="inGroup" class="input-field nav-input" onchange="updateCard()">
+                        <option value="Science">Science</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Commerce">Commerce</option>
+                    </select>
+                </div>
+
+                <!-- Dates (ADDED HERE) -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar-check"></i> Issue Date</label>
+                    <input type="text" id="inIssue" class="input-field nav-input" placeholder="30/08/2024" oninput="updateCard()">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar-xmark"></i> Expiry Date</label>
+                    <input type="text" id="inExpiry" class="input-field nav-input" placeholder="30/08/2026" oninput="updateCard()">
+                </div>
+
+                <!-- Upload Photo (Centered) -->
+                <div class="form-group full-width upload-group">
+                    <label for="inPhoto" class="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Photo
+                    </label>
+                    <input type="file" id="inPhoto" accept="image/*" onchange="loadPhoto(event)">
                 </div>
             </div>
 
-            <!-- স্টুডেন্ট ছবি -->
-            <div class="photo-area">
-                <img id="previewPhoto" src="https://via.placeholder.com/150" alt="Student Photo">
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button onclick="downloadJPG()" id="btnJpg" class="btn btn-red ripple">
+                    <i class="fa-solid fa-image"></i> Save JPG
+                </button>
+                <button onclick="downloadPDF()" id="btnPdf" class="btn btn-dark ripple">
+                    <i class="fa-solid fa-file-pdf"></i> Save PDF
+                </button>
             </div>
+        </div>
 
-            <!-- নাম -->
-            <h2 class="student-name" id="outName">Student Name</h2>
-
-            <!-- তথ্যের টেবিল এবং ওয়াটারমার্ক -->
-            <div class="details-section">
-                <!-- ওয়াটারমার্ক বড় করা হয়েছে -->
-                <img src="https://scontent.fdac165-1.fna.fbcdn.net/v/t39.30808-6/512611029_1340984224699269_8287079065409781095_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeG15u0grMmNb_SPcI1xpc8GvBL23JiKHiS8EvbcmIoeJH8qFGXx88n7rwNOVOkqqm03Yyp7R-kgkKpGjUTR-mJ7&_nc_ohc=OLDnOKoiwHsQ7kNvwGkdy8y&_nc_oc=Adm0Bgn0g5wzhCbYAJ6hkl2L0vk3pjIZvRo73v1d12Yqnf2bTdBbxW9O3NKGFCKMOPg&_nc_zt=23&_nc_ht=scontent.fdac165-1.fna&_nc_gid=2ErvDEs_mmvVsZU5aLmtpw&oh=00_AfmIaTG7Sj8kQP9ym6AuaKx8vrFhR013htyMg9ylunFStg&oe=693480F2" class="watermark" crossorigin="anonymous" alt="Watermark">
-
-                <div class="info-grid">
-                    <div class="label">ID No</div>
-                    <div class="value">: <span id="outID">123456</span></div>
-
-                    <div class="label">Session</div>
-                    <div class="value">: <span id="outSession">2024-2025</span></div>
-
-                    <div class="label">Study Level</div>
-                    <div class="value">: <span id="outLevel">HSC</span></div>
-
-                    <div class="label">Batch</div>
-                    <div class="value">: <span id="outBatch">29</span></div>
-
-                    <div class="label">Group</div>
-                    <div class="value">: <span id="outGroup">Science</span></div>
+        <!-- Preview Section -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="flip-controls">
+                    <span id="autoFlipBadge" class="badge-flip">Auto On</span>
+                    <button onclick="manualFlip()" class="btn-flip">
+                        <i class="fa-solid fa-repeat"></i> Flip View
+                    </button>
                 </div>
             </div>
+            
+            <div class="tilt-wrapper" id="tiltContainer">
+                <div class="id-card-wrapper" id="cardWrapper">
+                    <div class="card-inner" id="cardInner">
+                        
+                        <!-- FRONT SIDE -->
+                        <div class="card-face card-front" id="frontFace">
+                            <div class="black-stripe"></div>
+                            <div class="top-stripe">
+                                <div class="stripe-green"></div>
+                                <div class="stripe-red"></div>
+                            </div>
+                            <div class="card-header">
+                                <img src="clg logo.png" class="college-logo" crossorigin="anonymous" alt="Logo">
+                                <div class="college-text" style="width: 230px; margin-left: 70px;">
+                                    <div class="bengali-slogan" style="display: flex; justify-content: space-between; width: 100%; font-size: 12px; font-weight: 700; color: #000; margin-bottom: 2px;">
+                                        <span>জীবনদক্ষতাপূর্ণ শিক্ষায় শাশ্বত মানবিকতা</span>
+                                    </div>
+                                    <h2 class="college-name" style="white-space: nowrap; font-size: 14px;">Bangabandhu College Rajshahi</h2>
+                                </div>
+                            </div>
+                            <div class="photo-area">
+                                <img id="previewPhoto" src="https://via.placeholder.com/150" alt="Student">
+                            </div>
+                            <h2 class="student-name" id="outName">Student Name</h2>
+                            <div class="details-section">
+                                <img src="clg logo.png" class="watermark" crossorigin="anonymous" alt="Watermark">
+                                <div class="info-grid">
+                                    <div class="label">ID No</div><div class="value">: <span id="outID">123456</span></div>
+                                    <div class="label">Session</div><div class="value">: <span id="outSession">2024-2025</span></div>
+                                    <div class="label">Study Level</div><div class="value">: <span id="outLevel">HSC</span></div>
+                                    <div class="label">Batch</div><div class="value">: <span id="outBatch">29</span></div>
+                                    <div class="label">Group</div><div class="value">: <span id="outGroup">Science</span></div>
+                                </div>
+                            </div>
+                            <div class="footer-section">
+                                <div class="signature-box">
+                                    <img src="sir.png" crossorigin="anonymous" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/ec/Signature_sample.svg'" alt="Sign" class="sign-img">
+                                    <div class="principal-text">Principal</div>
+                                </div>
+                            </div>
+                            <div class="bottom-stripe"><div class="stripe-green"></div><div class="stripe-red"></div></div>
+                            <div class="black-stripe"></div>
+                            <div class="glare"></div>
+                        </div>
 
-            <!-- ফুটার এবং সিগনেচার -->
-            <div class="footer-section">
-                <div class="signature-box">
-                    <img src="sir.png" crossorigin="anonymous" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/ec/Signature_sample.svg'" alt="Sign" class="sign-img">
-                    <div class="principal-text">Principal</div>
+                        <!-- BACK SIDE -->
+                        <div class="card-face card-back" id="backFace">
+                            <div class="back-top-bar"></div>
+                            <div class="qr-container"><div id="qrcode"></div></div>
+                            <div class="disclaimer-box">
+                                <p>This identification card is a property of the College, non-transferable & prohibited to unauthorized use.</p>
+                            </div>
+                            <div class="dates-container">
+                                <p><strong>Date of Issue &nbsp; :</strong> <span id="outIssue">30/08/2024</span></p>
+                                <p><strong>Date of Expiry :</strong> <span id="outExpiry">30/08/2026</span></p>
+                            </div>
+                            <div class="back-footer">
+                                <p>Bangabandhu College, Rajshahi</p>
+                                <p>Padma R/A, Chandrima, Rajshahi-6207</p>
+                                <p>Tel: 02588862771(office)</p>
+                                <p>E-mail: bangabandhucollege.rajbd@yahoo.com</p>
+                                <p>Website: www.bcr.edu.bd</p>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
-
-            <!-- নিচের লাল-সবুজ বর্ডার -->
-            <div class="bottom-stripe">
-                <div class="stripe-green"></div>
-                <div class="stripe-red"></div>
-            </div>
-
-            <!-- একদম নিচের কালো লাইন -->
-            <div class="black-stripe"></div>
-
         </div>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>Made by <span class="brand-highlight">Rafid Tech BD</span> | &copy; 2025 All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,252 +1,159 @@
-/* বেসিক রিসেট */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+:root {
+    --primary: #d32f2f;
+    --primary-light: #fdecec;
+    --dark-btn: #2c3e50;
+    --text-label: #7f8c8d;
+    --border-color: #e0e0e0;
+    --bg-light: #f4f6f9;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
-body {
-    background: #eef2f3;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
+/* Reset & Body */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg-light); min-height: 100vh; display: flex; flex-direction: column; color: #333; }
+body.dark-mode { background: #121212; color: #f5f6fa; }
 
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-}
+/* Navbar */
+.navbar { background: white; padding: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.nav-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+.badge { background: linear-gradient(45deg, #ff9f43, #ff6b6b); color: white; padding: 2px 8px; border-radius: 10px; font-size: 10px; vertical-align: super; }
 
-.form-panel {
-    width: 350px;
-}
+/* Layout */
+.main-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; gap: 50px; flex-wrap: wrap; justify-content: center; flex: 1; }
+.form-panel { flex: 1; min-width: 350px; background: white; padding: 35px; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid white; }
+.preview-panel { flex: 1; min-width: 340px; display: flex; flex-direction: column; align-items: center; }
 
-.form-panel h2 {
-    margin-bottom: 20px;
-    color: #333;
-    font-size: 20px;
-}
+/* Form Design */
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.panel-header h3 { font-size: 20px; font-weight: 700; color: #2d3436; }
 
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 5px;
-    color: #555;
-}
-
-.form-group input, .form-group select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 14px;
-}
-
-/* বাটন ডিজাইন */
-.print-btn {
-    width: 100%;
-    padding: 12px;
-    background: #d32f2f; /* লাল বাটন */
-    color: white;
-    border: none;
-    cursor: pointer;
-    margin-top: 10px;
-    font-weight: bold;
-    border-radius: 5px;
+.btn-reset { 
+    background: transparent; 
+    border: 1px solid var(--primary); 
+    color: var(--primary); 
+    padding: 6px 15px; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    font-size: 13px; 
+    font-weight: 600; 
     transition: 0.3s;
 }
+.btn-reset:hover { background: var(--primary); color: white; }
 
-.print-btn:hover {
-    background: #b71c1c;
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.full-width { grid-column: span 2; }
+
+/* Form Groups */
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #555; }
+.form-group label i { color: var(--primary); margin-right: 5px; width: 15px; }
+
+/* Input Styling */
+.input-field {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    color: #333;
+    background: #fff;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+    transform: translateY(-2px);
+}
+.error-msg { color: var(--primary); font-size: 11px; display: none; margin-top: 4px; font-weight: 500; }
 
-/* -------------------------------------------
-   আইডি কার্ড ডিজাইন
-------------------------------------------- */
-.preview-panel {
+/* Upload Area - Centered */
+.upload-group {
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: white;
-    padding: 10px;
+    align-items: center;
+    margin-top: 10px;
 }
-
-.id-card {
-    width: 320px; 
-    height: 530px; 
-    background: white;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    /* বর্ডার বা শ্যাডো কার্ডের মূল ছবিতে আসবে না, তাই এখানে সিম্পল রাখা ভালো */
-    box-shadow: 0 0 20px rgba(0,0,0,0.1); 
-}
-
-/* কালো স্ট্রাইপ */
-.black-stripe {
+.upload-label {
     width: 100%;
-    height: 10px; /* উচ্চতা বাড়ানো হয়েছে */
-    background: #000;
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    padding: 15px;
+    background: var(--primary-light);
+    border: 2px dashed var(--primary);
+    border-radius: 10px;
+    cursor: pointer;
+    color: #555; font-weight: 600; font-size: 14px;
+    transition: 0.3s;
 }
+.upload-label:hover { background: #fadbd8; }
+.upload-label i { color: var(--primary); }
+.upload-group input { display: none; }
 
-/* উপরের এবং নিচের স্ট্রাইপ */
-.top-stripe, .bottom-stripe {
-    height: 12px;
-    width: 100%;
-    display: flex;
+/* Buttons */
+.action-buttons { margin-top: 30px; display: flex; gap: 15px; }
+.btn { flex: 1; padding: 14px; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; color: white; display: flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.2s; }
+.btn:active { transform: scale(0.98); }
+.btn-red { background: var(--primary); }
+.btn-dark { background: var(--dark-btn); }
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    color: #636e72;
 }
+.brand-highlight { color: var(--primary); font-weight: 700; }
+body.dark-mode .main-footer { background: #1e272e; color: #b2bec3; border-top: 1px solid #4b6584; }
+
+/* Flip Controls */
+.preview-header { display: flex; justify-content: space-between; width: 320px; margin-bottom: 15px; align-items: center; }
+.flip-controls { display: flex; align-items: center; gap: 10px; }
+.badge-flip { background: #27ae60; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+.btn-flip { background: var(--dark-btn); color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 12px; }
+.btn-flip:hover { opacity: 0.9; }
+
+/* Card CSS */
+.tilt-wrapper { perspective: 1200px; width: 320px; height: 530px; }
+.id-card-wrapper { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.id-card-wrapper.is-flipped { transform: rotateY(180deg); }
+.card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: white; box-shadow: 0 20px 50px rgba(0,0,0,0.15); border-radius: 5px; overflow: hidden; }
+
+/* Front Face */
+.card-front { transform: rotateY(0deg); display: flex; flex-direction: column; }
+.black-stripe { width: 100%; height: 10px; background: #000; }
+.top-stripe, .bottom-stripe { height: 12px; width: 100%; display: flex; }
 .stripe-green { width: 50%; background: #006a4e; }
 .stripe-red { width: 50%; background: #f42a41; }
+.bottom-stripe { margin-top: auto; }
+.card-header { position: relative; height: 80px; padding: 10px; margin-top: 5px; }
+.college-logo { width: 60px; position: absolute; top: 5px; left: 10px; }
+.photo-area { width: 110px; height: 130px; background: #ddd; margin: 5px auto; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+.photo-area img { width: 100%; height: 100%; object-fit: cover; }
+.student-name { text-align: center; color: #d32f2f; font-size: 20px; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; }
+.details-section { position: relative; padding: 0 35px; flex-grow: 1; }
+.watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; opacity: 0.12; pointer-events: none; }
+.info-grid { display: grid; grid-template-columns: 95px 1fr; row-gap: 5px; position: relative; z-index: 2; }
+.info-grid .label { font-weight: 800; font-size: 13px; }
+.info-grid .value { font-weight: 600; font-size: 13px; }
+.footer-section { height: 60px; display: flex; justify-content: flex-end; align-items: flex-end; padding: 0 20px; margin-bottom: 5px; }
+.signature-box { text-align: center; }
+.sign-img { height: 40px; display: block; margin: 0 auto; }
+.principal-text { border-top: 1px solid #333; font-weight: bold; font-size: 13px; margin-top: 2px; }
 
-.bottom-stripe {
-    margin-top: auto; 
-}
+/* Back Face */
+.card-back { transform: rotateY(180deg); display: flex; flex-direction: column; text-align: center; background: #fff; }
+.back-top-bar { height: 35px; background: #484b6a; width: 100%; }
+.qr-container { padding: 30px 0 20px 0; display: flex; justify-content: center; }
+#qrcode img { border: 2px solid #333; padding: 2px; }
+.disclaimer-box { padding: 10px 25px; border-top: 3px solid #484b6a; border-bottom: 3px solid #484b6a; margin: 0 10px; }
+.disclaimer-box p { font-size: 12px; font-weight: 700; line-height: 1.4; color: #000; }
+.dates-container { padding: 20px 0; font-size: 14px; font-weight: 700; color: #000; }
+.dates-container p { margin-bottom: 5px; }
+.back-footer { margin-top: auto; background: #484b6a; color: white; padding: 15px 10px; font-size: 11px; line-height: 1.5; }
 
-/* হেডার */
-.card-header {
-    text-align: center;
-    padding: 10px;
-    position: relative;
-    margin-top: 5px;
-    height: 80px; /* হেডারের উচ্চতা ফিক্স করা হয়েছে যাতে ওভারল্যাপ না হয় */
-}
-
-.college-logo {
-    width: 60px; /* লোগো একটু বড় */
-    position: absolute;
-    top: 5px;
-    left: 10px;
-}
-
-.college-text {
-    margin-left: 70px; /* লোগো থেকে লেখার দূরত্ব বাড়ানো হয়েছে */
-    text-align: left; /* লেখা বাম দিক থেকে শুরু */
-}
-
-.bengali-slogan {
-    font-family: 'Noto Serif Bengali', serif;
-    font-size: 13px; /* ফন্ট সাইজ বাড়ানো হয়েছে */
-    font-weight: bold;
-    color: #000;
-    line-height: 1.4;
-    white-space: nowrap; /* এক লাইনে রাখার চেষ্টা */
-}
-
-.college-name {
-    font-size: 15px;
-    font-weight: 800;
-    color: #000;
-    line-height: 1.2;
-    margin-top: 4px;
-}
-
-/* স্টুডেন্ট ছবি */
-.photo-area {
-    width: 110px;
-    height: 130px;
-    background: #ddd;
-    margin: 5px auto;
-    border-radius: 5px;
-    overflow: hidden;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    z-index: 2; /* ওয়াটারমার্কের উপরে থাকার জন্য */
-}
-
-.photo-area img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* স্টুডেন্ট নাম */
-.student-name {
-    text-align: center;
-    color: #d32f2f;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    z-index: 2;
-}
-
-/* ডিটেইলস সেকশন */
-.details-section {
-    position: relative;
-    padding: 0 35px;
-    flex-grow: 1;
-}
-
-/* ওয়াটারমার্ক */
-.watermark {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 220px; /* ওয়াটারমার্ক অনেক বড় করা হয়েছে */
-    opacity: 0.12; /* হালকা স্বচ্ছ */
-    z-index: 0;
-}
-
-.info-grid {
-    position: relative;
-    z-index: 2; /* ওয়াটারমার্কের উপরে */
-    display: grid;
-    grid-template-columns: 95px 1fr;
-    row-gap: 5px;
-}
-
-.info-grid .label {
-    font-weight: 800;
-    color: #000;
-    font-size: 13px;
-}
-
-.info-grid .value {
-    font-weight: 600;
-    color: #000;
-    font-size: 13px;
-}
-
-/* ফুটার সিগনেচার */
-.footer-section {
-    position: relative;
-    height: 60px;
-    margin-bottom: 0px;
-    z-index: 2;
-}
-
-.signature-box {
-    position: absolute;
-    right: 20px;
-    bottom: 5px;
-    text-align: center;
-}
-
-.sign-img {
-    height: 40px;
-    display: block;
-    margin: 0 auto;
-}
-
-.principal-text {
-    border-top: 1px solid #333;
-    font-weight: bold;
-    font-size: 13px;
-    padding-top: 2px;
-    margin-top: 2px;
-}
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #27ae60; color: white; padding: 10px 25px; border-radius: 50px; z-index: 1000; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.hidden { display: none; }
